@@ -138,8 +138,6 @@ cask "codex"
 cask "discord"
 cask "font-dejavu"
 cask "font-fira-code-nerd-font"
-# Terminal emulator that uses platform-native UI and GPU acceleration
-cask "ghostty"
 # Chromium-based web browser
 cask "helium-browser"
 # Tool to show what is persistently installed on the computer
@@ -160,6 +158,8 @@ cask "proton-mail"
 cask "proton-pass"
 # Control your tools with a few keystrokes
 cask "raycast"
+# Terminal and session multiplexer
+cask "rex-app"
 # Menu bar app for private developer memory
 cask "alexcatdad/tap/scratchpad", trusted: true
 # Team communication and collaboration software
@@ -172,6 +172,8 @@ cask "steam"
 cask "tailscale-app"
 # Menu bar app that reports negotiated USB link speed
 cask "alexcatdad/tap/usb-boop", trusted: true
+# Code editor
+cask "visual-studio-code"
 # Multimedia player
 cask "vlc"
 # Native desktop client for WhatsApp

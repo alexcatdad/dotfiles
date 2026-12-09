@@ -28,7 +28,10 @@ if [ "${1-}" != shell ]; then
     done
     ok 'zsh syntax'
     if [ "$(uname -s)" = Darwin ]; then
-        plutil -lint launchd/*.plist >/dev/null || fail 'launchd plist'
+        for plist in launchd/*.plist; do
+            [ -f "$plist" ] || continue
+            plutil -lint "$plist" >/dev/null || fail "launchd plist: $plist"
+        done
         ok 'launchd plist'
     fi
     # The agent hook must deny, ask or allow each command as listed.
