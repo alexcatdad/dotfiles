@@ -14,6 +14,16 @@ description = "Tailnet or LAN hostname"
 regex = '''(?i)\b[a-z0-9-]+\.(?:ts\.net|lan|home\.arpa)\b'''
 
 [[rules]]
+id = "mdns-endpoint"
+description = "mDNS hostname in a URL or SSH HostName directive"
+regex = '''(?i)\b(?:(?:https?|ssh)://(?:[^\s/@]+@)?|HostName[ \t]+)[a-z0-9][a-z0-9.-]*\.local\b'''
+
+[[rules]]
+id = "mac-address"
+description = "Hardware MAC address"
+regex = '''(?i)\b(?:[0-9a-f]{2}:){5}[0-9a-f]{2}\b'''
+
+[[rules]]
 id = "email-address"
 description = "Email address"
 regex = '''\b[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b'''

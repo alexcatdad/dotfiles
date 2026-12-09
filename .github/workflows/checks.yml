@@ -25,6 +25,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq zsh
       - name: Lint and link test
         run: sh scripts/test.sh
+      - name: Check for tracked private files
+        run: sh .githooks/pre-commit --paths-only
       - name: Secret scan (full history)
         run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f git /repo --redact --no-banner
 
@@ -38,7 +40,11 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Launchd plists
-        run: plutil -lint launchd/*.plist
+        run: |
+          for plist in launchd/*.plist; do
+            [ -f "$plist" ] || continue
+            plutil -lint "$plist"
+          done
       - name: Link and shell test
         run: sh scripts/test.sh shell
       - name: Need formulae? Only when packages or shell startup changed
