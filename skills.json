@@ -1,20 +1,6 @@
 {
   "skills": [
     {
-      "name": "artifact",
-      "repository": "alexcatdad/skills",
-      "path": "skills/artifact",
-      "scope": "user",
-      "directory": "~/.agents/skills",
-      "agents": [
-        "codex",
-        "claude-code"
-      ],
-      "pin": "5a2aa8e4e4e831af4c54064e5f51bff191800734",
-      "updatePolicy": "explicit reviewed immutable pin",
-      "status": "gh-managed"
-    },
-    {
       "name": "scratchpad-connect",
       "repository": "alexcatdad/scratchpad",
       "path": "skills/scratchpad-connect",
