@@ -11,14 +11,14 @@ ask	claude-code	npm install -g typescript
 ask	claude-code	pip install requests
 ask	claude-code	sudo ls /var/root
 ask	claude-code	echo hi; cargo install fd-find
-deny	claude-code	git status && git checkout main
-deny	claude-code	timeout 5 grep x f | head
-deny	claude-code	ls; ls
-deny	claude-code	ls &
-deny	claude-code	echo $(date)
-deny	claude-code	echo "$(date)"
-deny	claude-code	echo `date`
-deny	codex	ls || ls
+allow	claude-code	git status && git checkout main
+allow	claude-code	timeout 5 grep x f | head
+allow	claude-code	ls; ls
+allow	claude-code	ls &
+allow	claude-code	echo $(date)
+allow	claude-code	echo "$(date)"
+allow	claude-code	echo `date`
+allow	codex	ls || ls
 allow	claude-code	ls 2>&1
 allow	claude-code	ls > out.txt 2>/dev/null
 allow	claude-code	echo 'a;b|c && d'
@@ -30,3 +30,8 @@ allow	claude-code	brew list
 allow	claude-code	git checkout ./src/file.ts
 allow	claude-code	echo "do not git reset --hard"
 allow	claude-code	grep -rn "pip install" docs/
+allow	codex	uv pip install requests
+ask	claude-code	uv pip install --system requests
+deny	codex	git checkout . && echo done
+deny	codex	for f in a b; do sudo ls; done
+allow	codex	bun add example

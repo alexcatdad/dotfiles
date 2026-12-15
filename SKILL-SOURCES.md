@@ -3,10 +3,6 @@
 `home/.codex/AGENTS.md` is the global agent instruction file. `bootstrap.sh`
 links it to `~/.codex/AGENTS.md`, and `~/.claude/CLAUDE.md` imports it.
 
-It is written for agents: one statement per line, each starting with a keyword
-(`NEVER`, `ALWAYS`, `IF`, `WHILE`, `FOR EACH`, `ON END`, `DO`). Keep that form
-when editing, and check its size with `uvx ttok -m gpt-4o < home/.codex/AGENTS.md`.
-
 ## Hooks
 
 `home/.config/agent-hooks/agent-hook.sh` checks common command spellings.
@@ -15,7 +11,7 @@ The hook needs `jq`, uses Git to identify dashboard workspaces, and must be regi
 
 | Event | Effect |
 |---|---|
-| `PreToolUse` on `Bash` | Denies `git reset --hard`, `git checkout .`, `git clean -f`, force pushes and `--no-verify`. For `sudo` and installs, Claude Code asks the owner and Codex denies. |
+| `PreToolUse` on `Bash` | Denies `git reset --hard`, `git checkout .`, `git clean -f`, force pushes and `--no-verify`. For `sudo` and common system or global installs, Claude Code asks the owner and Codex denies. |
 | `PostToolUse` | Mirrors the agent's task list under `~/.local/state/session-progress/`, keyed by the full workspace path, and renders it when the `html-session-progress` skill is installed. |
 | `Stop` | Blocks once when background work is running and the message has no "Still running" note. |
 
@@ -34,6 +30,9 @@ trust it there with `/hooks`:
 
 ## Skills
 
+Keep repo-specific skills such as `reconcile` in `.agents/skills/`. Shared
+skills live in the skills repository or in the project that owns them.
+
 `skills.json` records the agent skills installed on my machines, each pinned to
 a full commit SHA. GitHub CLI installs them into `~/.agents/skills`; nothing in
 this repo installs or updates a skill automatically. Skills from private
@@ -42,7 +41,7 @@ repositories are listed in the same format in the untracked `skills.json.local`.
 ## Install one
 
 ```sh
-name=artifact
+name=scratchpad-connect
 entry=$(cat skills.json skills.json.local 2>/dev/null | jq -c --arg n "$name" '.skills[] | select(.name==$n)')
 repo=$(printf '%s' "$entry" | jq -r .repository)
 path=$(printf '%s' "$entry" | jq -r .path)
@@ -51,8 +50,7 @@ gh skill preview "$repo" "$path@$pin"
 gh skill install "$repo" "$path" --dir "$HOME/.agents/skills" --pin "$pin"
 ```
 
-The `artifact` entry pins a commit from the public releases. Codex discovers the
-shared install in `~/.agents/skills`. For a separate Claude Code installation,
+Codex discovers the shared install in `~/.agents/skills`. For a separate Claude Code installation,
 use the same pin with its user-scope directory:
 
 ```sh
