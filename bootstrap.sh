@@ -63,10 +63,10 @@ if [ "$packages" -eq 1 ]; then
 fi
 
 if [ "$(uname -s)" = Darwin ]; then
-    step 'Installing login agents'
     agents="$HOME/Library/LaunchAgents"
-    mkdir -p "$agents"
     for plist in "$repo"/launchd/*.plist; do
+        [ -f "$plist" ] || continue
+        mkdir -p "$agents"
         label=$(basename "$plist" .plist)
         cp "$plist" "$agents/$label.plist"
         launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true

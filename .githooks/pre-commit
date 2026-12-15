@@ -1,6 +1,12 @@
 #!/bin/sh
-# Block a commit that contains something secret-shaped. This repo is public.
+# Keep ignored private files and sensitive content out of the public repo.
 set -eu
+ignored=$(git ls-files -ci --exclude-from=.gitignore)
+if [ -n "$ignored" ]; then
+    printf '%s\n' 'Refusing to track files excluded by .gitignore. Review the index locally.' >&2
+    exit 1
+fi
+[ "${1:-}" != --paths-only ] || exit 0
 if ! command -v gitleaks >/dev/null 2>&1; then
     printf '%s\n' 'gitleaks is not installed (brew install gitleaks); commit refused.' >&2
     exit 1
