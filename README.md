@@ -39,7 +39,7 @@ moved to `~/.dotfiles-backup/<timestamp>/`.
 | `scripts/test.sh` | Lint and a link-and-startup test in a temp directory |
 | `launchd/` | Daily "check for updates" notification; loads Secure Enclave SSH keys into the agent at login |
 | `skills.json` | Pinned agent skills, see `SKILL-SOURCES.md` |
-| `.claude/skills/reconcile/` | Agent skill that folds manual changes back into the repo |
+| `.agents/skills/reconcile/` | Agent skill that folds manual changes back into the repo |
 
 ## Day to day
 
