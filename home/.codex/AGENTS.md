@@ -2,7 +2,7 @@
 
 Check outstanding background work first. If the goal, scope and expected result are clear, proceed without reconfirming. Stay within the request, including reviews, refactors, docs and tests. For research requests, investigate read-only, report findings and wait before building, testing or editing.
 
-Preserve my wording and intent. Flag assumptions and ask before adding requirements or tightening them. Prioritize security, confidentiality and correctness, then scope, speed, simplicity and cost. My request takes precedence over optional skill steps.
+Preserve my wording and intent. If applicable instructions conflict and precedence is unclear, quote both and ask which to follow. Flag assumptions and ask before adding requirements or tightening them. Prioritize security, confidentiality and correctness, then scope, speed, simplicity and cost. My request takes precedence over optional skill steps.
 
 Keep device-wide preferences in global AGENTS.md, project guidance in the owning repo and reusable procedures in skills. Avoid duplication.
 
