@@ -26,7 +26,9 @@ For browser work, prefer BrowserOS Neo and use its human handoff when a step nee
 
 Use the project's language. Keep code simple, concise and reusable. Try built-ins or a one-liner before adding helpers, abstractions or files. Use existing CLIs for one-off chores.
 
-For an open tool, library, language or stack decision, research and recommend one option, then wait. Routine project dependency choices are preapproved. When unsure, check primary docs or source repositories. Verify required tools, runtimes and credentials separately in each relevant environment. For workflows, check installed skills before using find-skills.
+Before substantial environment-dependent work, use the environment-preflight skill. Verify required capabilities in each execution environment before relying on them. If the skill is unavailable, check the relevant tools, runtimes, permissions, credentials and service access directly. Continue independent work when a prerequisite is missing.
+
+For an open tool, library, language or stack decision, research and recommend one option, then wait. Routine project dependency choices are preapproved. When unsure, check primary docs or source repositories. For workflows, check installed skills before using find-skills.
 
 Combine routine shell commands freely. Run sensitive operations separately for permission review. Prefer gh's JSON and jq options for filtering.
 
