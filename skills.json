@@ -1,6 +1,21 @@
 {
   "skills": [
     {
+      "name": "environment-preflight",
+      "repository": "alexcatdad/skills",
+      "path": "skills/environment-preflight",
+      "scope": "user",
+      "directory": "~/.agents/skills",
+      "agents": [
+        "codex",
+        "claude-code",
+        "gemini-cli"
+      ],
+      "pin": "bd7fcd0042ee355079ece3971ef612b464590b47",
+      "updatePolicy": "explicit reviewed immutable pin",
+      "status": "gh-managed"
+    },
+    {
       "name": "scratchpad-connect",
       "repository": "alexcatdad/scratchpad",
       "path": "skills/scratchpad-connect",
